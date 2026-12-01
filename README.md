@@ -1,12 +1,23 @@
 # Post-order Agent Workshop with Codex CLI
 
+A customer support agent system featuring:
+- **Multi-agent architecture** with specialized Database and Documents agents coordinated by a Supervisor
+- **Human-in-the-loop (HITL)** customer verification with LangGraph primitives
+- **Evaluation-driven development** using offline evaluation to identify and fix bottlenecks
+- **Production deployment** to LangSmith with online evaluation and data flywheels for continuous improvement
+
 This is an updated, independently maintained version of LangChain's
 [LangSmith Agent Lifecycle Workshop](https://github.com/langchain-ai/langsmith-agent-lifecycle-workshop),
 based on upstream commit [`315d137`](https://github.com/langchain-ai/langsmith-agent-lifecycle-workshop/commit/315d13799867faaeaaf4dfc35dba30ea3467a952).
 The original TechHub agents, notebooks, synthetic data, and evaluation rubric are
 included under the [Apache 2.0 license](LICENSE).
 
-This version adds a local adapter so the core workshop can use your **Codex CLI
+This version adds 
+- Evals to handle scenarios where the user doesn't remember there Order ID
+- Evals to asks for details across orders placed over a year or more, and
+- Request refunds for ambiguous cases where a real agent intervention is required.
+
+This version also adds a local adapter so you can use your **Codex CLI
 signed in with an eligible ChatGPT subscription**. The adapter invokes
 `codex exec` with your existing ChatGPT login. Model calls use the Codex
 allowance on that account. The core local path requires no separate OpenAI API
@@ -38,49 +49,11 @@ downloads the Hugging Face embedding model. The setup command defaults to
 Local evaluations work without LangSmith. The original hosted experiments and
 deployment exercises use separate LangSmith setup. Codex usage limits apply.
 
-## Original workshop overview
-
-Enterprise workshop series teaching the complete AI engineering lifecycle using LangChain, LangGraph, and LangSmith—centered around building a customer support agent for a fictional online technology e-commerce store called TechHub.
-
-<div align="center">
-    <img src="images/main_graphic.png">
-</div>
-
-## What You'll Build
-
 A customer support agent system featuring:
 - **Multi-agent architecture** with specialized Database and Documents agents coordinated by a Supervisor
 - **Human-in-the-loop (HITL)** customer verification with LangGraph primitives
 - **Evaluation-driven development** using offline evaluation to identify and fix bottlenecks
 - **Production deployment** to LangSmith with online evaluation and data flywheels for continuous improvement
-
-## Alternative setup with provider API keys
-
-This workshop uses [uv](https://docs.astral.sh/uv/) - a fast Python package installer and resolver. If you don't have it:
-
-```bash
-# Install uv
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Then set up the workshop:
-
-```bash
-# Install dependencies (creates virtual environment automatically)
-uv sync --frozen
-
-# Configure API keys
-cp .env.example .env
-# Edit .env and add your API keys:
-#   ANTHROPIC_API_KEY=sk-ant-...
-#   LANGSMITH_API_KEY=lsv2_pt_...
-
-# Build vectorstore (one-time setup, ~60 seconds)
-uv run python data/data_generation/build_vectorstore.py
-
-# Launch Jupyter
-uv run jupyter lab
-```
 
 ### Embedding Configuration (Optional)
 
@@ -138,24 +111,6 @@ uv run python verify_setup.py --no-calls   # resolve and print only
 ```
 
 It prints variable names only, never values, and maps a `424`/`401`/`403` to the fix.
-
-## Workshop Outline
-
-This workshop consists of three modules that take you from manual tool calling to production deployment:
-
-1. **Module 1: Agent Development** - Build from basics to multi-agent systems with HITL
-2. **Module 2: Evaluation & Improvement** - Use eval-driven development to systematically improve agents
-3. **Module 3: Deployment & Continuous Improvement** - Deploy to production and build a data flywheel
-
-Advanced (L200) modules build on the same TechHub agent:
-
-4. **Module 4: Deep Agents 101 → 201** - A pricing research deep agent (101), then harness engineering on the support agent: context, middleware, dynamic subagents, verification (201)
-5. **Module 5: Advanced Evaluation** - Module 2's evaluation path on the deep agent (baseline, eval-driven development, judge alignment, Jev as a judge), then Harbor evals in sandboxes
-6. **Module 6: Deploying Agents into Production** - Managed Deep Agents, Agent Server runtime, and sandboxes
-
-There are two learning paths: Modules 1–3 build and evaluate a supervisor multi-agent system, and Modules 4–6 do the same for a deep agent. Module 5 deliberately mirrors Module 2 on the deep agent, so most people take one path or the other.
-
-📚 To get started, see [workshop_modules/README.md](workshop_modules/README.md)
 
 ## Continuous Evaluation (CI/CD)
 
@@ -225,14 +180,6 @@ langsmith-agent-lifecycle-workshop/
 └── pyproject.toml           # Dependencies
 ```
 
-## Key Concepts Covered
-
-- **Agent Development:** Tool calling, multi-agent systems, supervisor pattern, HITL with interrupts
-- **Evaluation & Testing:** Offline evaluation, LLM-as-judge, trace metrics, eval-driven development
-- **Deployment & Production:** LangSmith deployments, online evaluation, annotation queues, SDK integration
-- **Best Practices:** Factory functions, state management, dynamic prompts, structured outputs, streaming
-
-See [workshop_modules/README.md](workshop_modules/README.md) for detailed breakdown by module.
 
 ## Dataset Overview
 
@@ -253,40 +200,3 @@ All data is ready to use! See `data/data_generation/README.md` for details.
 - **Database Schema:** `data/structured/SCHEMA.md` - Full schema reference
 - **RAG Documents:** `data/documents/DOCUMENTS_OVERVIEW.md` - Document corpus guide
 - **Agent Architecture:** `agents/README.md` - Agent factory patterns
-
-### External Links
-- [LangChain Python Docs](https://python.langchain.com)
-- [LangGraph Python Docs](https://langchain-ai.github.io/langgraph)
-- [LangSmith Platform](https://smith.langchain.com)
-- [LangChain Academy](https://academy.langchain.com)
-
-## Prerequisites
-
-### Required (Complete Before Workshop)
-
-Free courses from [LangChain Academy](https://academy.langchain.com):
-- [LangChain Essentials - Python](https://academy.langchain.com/courses/langchain-essentials-python) (30 min)
-- [LangGraph Essentials - Python](https://academy.langchain.com/courses/langgraph-essentials-python) (1 hour)
-- [LangSmith Essentials](https://academy.langchain.com/courses/quickstart-langsmith-essentials) (30 min)
-
-### Recommended (For Deeper Understanding)
-
-- [Foundation: Introduction to LangGraph](https://academy.langchain.com/courses/intro-to-langgraph) (6 hours)
-- [Foundation: Introduction to Agent Observability & Evaluations](https://academy.langchain.com/courses/intro-to-langsmith) (3.5 hours)
-
-### Technical Requirements
-
-- **Python 3.13** (managed by uv)
-- **Model access:** a ChatGPT sign-in in Codex CLI, or provider API credentials for the alternative setup
-- **LangSmith:** an account and key for hosted traces and experiments
-- **Tools:** Git and uv; Jupyter is installed by uv
-
-## License
-
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
-
-Educational workshop materials. Synthetic dataset free to use and distribute.
-
----
-
-**Ready to begin?** Open `workshop_modules/module_1/section_1_foundation.ipynb` and start building! 🚀
