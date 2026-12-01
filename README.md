@@ -67,19 +67,6 @@ EMBEDDING_PROVIDER=openai
 uv run python data/data_generation/build_vectorstore.py
 ```
 
-### Model access: direct keys or the LLM Gateway
-
-Every module reads its models from `config.py` (Modules 1-4) or `managed_agent/model.py` (Module 6), which pick
-whichever path your environment supports. No notebook needs to know which one is active.
-
-| Path | Set in `.env` | Notes |
-|---|---|---|
-| **Direct provider keys** (default) | `OPENAI_API_KEY` and/or `ANTHROPIC_API_KEY` | Simplest. OpenAI only, Anthropic only, or both (cross-provider fallback) |
-| **LLM Gateway** | `LANGSMITH_GATEWAY="true"` + `LANGSMITH_GATEWAY_API_KEY` | No provider key on your machine; spend caps and policies apply. `LANGSMITH_API_KEY_GATEWAY` and `LC_GATEWAY_KEY` are accepted as aliases |
-| **Gateway env file** (machines IT has provisioned) | `GATEWAY_ENV_FILE=/path/to/gateway_env` | For shells that load provider base URLs + keys only in interactive terminals, which a Jupyter kernel never sees. On LangChain-managed Macs: `/etc/lc_internal/gateway_env` |
-
-Use one path per `.env`: provider keys win if several are set.
-
 **The Gateway key must be workspace-scoped, and its workspace must hold the provider secrets.** The
 [LLM Gateway](https://docs.langchain.com/langsmith/llm-gateway) reads provider keys (`OPENAI_API_KEY`,
 `ANTHROPIC_API_KEY`, `TYPESAFE_API_KEY` for Jev) from the workspace the API key belongs to, and
