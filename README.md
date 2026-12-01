@@ -54,18 +54,7 @@ A customer support agent system featuring:
 - **Human-in-the-loop (HITL)** customer verification with LangGraph primitives
 - **Evaluation-driven development** using offline evaluation to identify and fix bottlenecks
 - **Production deployment** to LangSmith with online evaluation and data flywheels for continuous improvement
-
-### Embedding Configuration (Optional)
-
-By default, the vectorstore uses **HuggingFace embeddings** (local model, no API key required). If you're in an environment where downloading models from HuggingFace is restricted, you can use **OpenAI embeddings** instead:
-
-```bash
-# Add to your .env file:
-EMBEDDING_PROVIDER=openai
-
-# Rebuild the vectorstore with OpenAI embeddings
-uv run python data/data_generation/build_vectorstore.py
-```
+- 
 
 **The Gateway key must be workspace-scoped, and its workspace must hold the provider secrets.** The
 [LLM Gateway](https://docs.langchain.com/langsmith/llm-gateway) reads provider keys (`OPENAI_API_KEY`,
