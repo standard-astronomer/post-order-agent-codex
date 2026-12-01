@@ -15,7 +15,7 @@ included under the [Apache 2.0 license](LICENSE).
 This version adds 
 - Evals to handle scenarios where the user doesn't remember there Order ID
 - Evals to asks for details across orders placed over a year or more, and
-- Request refunds for ambiguous cases where a real agent intervention is required.
+- Evals to involve an agent when requested refund is ambiguous and needs human review.
 
 This version also adds a local adapter so you can use your **Codex CLI
 signed in with an eligible ChatGPT subscription**. The adapter invokes
