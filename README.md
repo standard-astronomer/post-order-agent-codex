@@ -30,8 +30,8 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and the
 and check that `codex login status` reports that you are signed in with ChatGPT.
 
 ```bash
-git clone https://github.com/standard-astronomer/post-order-agent-codex-workshop.git
-cd post-order-agent-codex-workshop
+git clone https://github.com/standard-astronomer/post-order-agent-codex.git
+cd post-order-agent-codex
 uv sync --frozen
 uv run --frozen python -m codex_bridge.setup
 uv run --frozen python -m data.data_generation.build_vectorstore
